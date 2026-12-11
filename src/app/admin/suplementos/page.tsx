@@ -2,7 +2,7 @@
 
 // /admin/suplementos — Catálogo de suplementos recomendados.
 // Flujo: Ian devuelve el link de afiliado con el nombre del producto → se pega
-// acá (marca + link + precio) → "Activar". Recién ahí aparece en /suplementos.
+// acá (marca + link + foto + precio) → "Activar". Recién ahí aparece en /suplementos.
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -20,6 +20,7 @@ interface Suplemento {
   aQuienSeRecomienda: string
   comoSeUsa: string
   linkAfiliado: string | null
+  imagenUrl: string | null
   precioArs: number | null
   relevadoEn: string | null
   prioridad: number
@@ -29,7 +30,7 @@ interface Suplemento {
 
 const VACIO = {
   slug: '', nombre: '', marca: '', objetivos: [] as string[], paraQueSirve: '',
-  aQuienSeRecomienda: '', comoSeUsa: '', linkAfiliado: '', precioArs: '', prioridad: '0',
+  aQuienSeRecomienda: '', comoSeUsa: '', linkAfiliado: '', imagenUrl: '', precioArs: '', prioridad: '0',
 }
 
 const inputClass = 'w-full px-3 py-2 rounded-lg border border-edge text-sm bg-surface focus:outline-none focus:border-primary'
@@ -66,7 +67,7 @@ export default function AdminSuplementosPage() {
     setBorrador({
       slug: s.slug, nombre: s.nombre, marca: s.marca ?? '', objetivos: s.objetivos,
       paraQueSirve: s.paraQueSirve, aQuienSeRecomienda: s.aQuienSeRecomienda, comoSeUsa: s.comoSeUsa,
-      linkAfiliado: s.linkAfiliado ?? '', precioArs: s.precioArs?.toString() ?? '', prioridad: String(s.prioridad),
+      linkAfiliado: s.linkAfiliado ?? '', imagenUrl: s.imagenUrl ?? '', precioArs: s.precioArs?.toString() ?? '', prioridad: String(s.prioridad),
     })
   }
 
@@ -112,10 +113,19 @@ export default function AdminSuplementosPage() {
         <Campo label="Nombre"><input className={inputClass} value={borrador.nombre} onChange={e => setBorrador(b => ({ ...b, nombre: e.target.value }))} /></Campo>
         <Campo label="Slug (URL)"><input className={inputClass} value={borrador.slug} placeholder="creatina-monohidrato" onChange={e => setBorrador(b => ({ ...b, slug: e.target.value }))} /></Campo>
         <Campo label="Marca / producto exacto"><input className={inputClass} value={borrador.marca} onChange={e => setBorrador(b => ({ ...b, marca: e.target.value }))} /></Campo>
-        <Campo label="Precio aprox. (ARS)"><input className={inputClass} type="number" value={borrador.precioArs} onChange={e => setBorrador(b => ({ ...b, precioArs: e.target.value }))} /></Campo>
+        <Campo label="Precio (ARS, como figura en ML)"><input className={inputClass} inputMode="numeric" value={borrador.precioArs} placeholder="$ 24.693" onChange={e => setBorrador(b => ({ ...b, precioArs: e.target.value }))} /></Campo>
       </div>
       <Campo label="Link de afiliado (el que devuelve Ian) — la publicación tiene que mostrar RNPA vigente">
         <input className={inputClass} value={borrador.linkAfiliado} placeholder="https://..." onChange={e => setBorrador(b => ({ ...b, linkAfiliado: e.target.value }))} />
+      </Campo>
+      <Campo label="Foto: URL de la imagen grande de la publicación de ML (clic derecho en la foto → Copiar dirección de imagen)">
+        <div className="flex items-center gap-3">
+          <input className={inputClass} value={borrador.imagenUrl} placeholder="https://http2.mlstatic.com/D_NQ_NP_2X_...webp" onChange={e => setBorrador(b => ({ ...b, imagenUrl: e.target.value }))} />
+          {/^https:\/\/\S*mlstatic\.com\//i.test(borrador.imagenUrl) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={borrador.imagenUrl} alt="" className="w-12 h-12 rounded-lg object-contain bg-white border border-edge flex-shrink-0" />
+          )}
+        </div>
       </Campo>
       <Campo label="Objetivos (solapas)">
         <div className="flex flex-wrap gap-2">
@@ -176,7 +186,13 @@ export default function AdminSuplementosPage() {
           {items.map(s => (
             <div key={s.id} className="bg-surface border border-edge rounded-2xl p-4 shadow-sm">
               <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
+                {s.imagenUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={s.imagenUrl} alt="" className="w-12 h-12 rounded-lg object-contain bg-white border border-edge flex-shrink-0" />
+                ) : (
+                  <div className="w-12 h-12 rounded-lg border border-dashed border-edge flex-shrink-0" />
+                )}
+                <div className="min-w-0 flex-1">
                   <p className="font-semibold text-ink">{s.nombre}{s.marca && <span className="text-ink-muted font-normal"> · {s.marca}</span>}</p>
                   <p className="text-xs text-ink-muted mt-0.5 break-all">
                     /{s.slug} · {s.objetivos.map(o => OBJETIVOS_SUPLEMENTO.find(x => x.value === o)?.label ?? o).join(', ')}
@@ -184,6 +200,8 @@ export default function AdminSuplementosPage() {
                     {s.relevadoEn && ` · relevado ${new Date(s.relevadoEn).toLocaleDateString('es-AR')}`}
                   </p>
                   {!s.linkAfiliado && <p className="text-xs text-amber-700 mt-1">Sin link de afiliado</p>}
+                  {!s.imagenUrl && <p className="text-xs text-amber-700 mt-1">Sin foto</p>}
+                  {!s.precioArs && <p className="text-xs text-amber-700 mt-1">Sin precio</p>}
                 </div>
                 <button onClick={() => toggleActivo(s)}
                   className={`text-xs font-semibold px-3 py-1 rounded-full flex-shrink-0 ${s.activo ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'}`}>

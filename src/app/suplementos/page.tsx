@@ -9,6 +9,7 @@ import LandingFooter from '@/components/landing/LandingFooter'
 import { OBJETIVOS_SUPLEMENTO, TEXTO_TRANSPARENCIA_AFILIADOS, AVISO_CONSULTA_MEDICA, type ObjetivoSuplementoValue } from '@/lib/suplementos'
 import { WHATSAPP_CONSULTA } from '@/lib/constants'
 import { SUPLEMENTOS as RESEARCH, DESCARTADOS } from '@/lib/suplementos/catalogo'
+import { precioParaMostrar } from '@/lib/suplementos/relevamiento'
 
 // Lo que dice la evidencia de cada producto (research de Ian). El slug de la DB
 // es el mismo id de catalogo.ts; los elementos base no tienen esta ficha.
@@ -97,13 +98,34 @@ export default async function SuplementosPage({
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 gap-4">
-            {productos.map(p => (
+            {productos.map((p, i) => {
+              const precio = precioParaMostrar(p.precioArs, p.relevadoEn)
+              return (
               <article
                 key={p.id}
                 id={p.slug}
                 className="rounded-2xl p-5 flex flex-col gap-3 scroll-mt-20"
                 style={{ background: GLASS, border: `1px solid ${BORDER}` }}
               >
+                {/* Foto cuadrada de ML sobre blanco, como las tarjetas de Club de Piel:
+                    la variante -V ya viene con relleno blanco y así no queda un
+                    recorte raro contra el fondo oscuro. */}
+                {p.imagenUrl && (
+                  <a
+                    href={`/suplementos/ir/${p.slug}?o=catalogo`}
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    className="block aspect-square w-full rounded-xl bg-white p-4"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.imagenUrl}
+                      alt={p.marca ? `${p.nombre} — ${p.marca}` : p.nombre}
+                      loading={i < 2 ? 'eager' : 'lazy'}
+                      className="h-full w-full object-contain"
+                    />
+                  </a>
+                )}
                 <div>
                   <h2 className="font-serif text-xl leading-tight" style={{ color: IVORY }}>{p.nombre}</h2>
                   {p.marca && <p className="text-xs mt-0.5" style={{ color: IVORY40 }}>{p.marca}</p>}
@@ -122,11 +144,14 @@ export default async function SuplementosPage({
                 <Evidencia slug={p.slug} />
 
                 <div className="mt-auto pt-2 flex items-center justify-between gap-3">
-                  {p.precioArs ? (
-                    <span className="text-sm" style={{ color: IVORY60 }}>
-                      ≈ ${p.precioArs.toLocaleString('es-AR')}
+                  {precio ? (
+                    <span className="flex flex-col">
+                      <span className="text-lg font-semibold" style={{ color: IVORY }}>{precio.texto}</span>
+                      <span className="text-[11px]" style={{ color: IVORY40 }}>{precio.nota}</span>
                     </span>
-                  ) : <span />}
+                  ) : (
+                    <span className="text-xs" style={{ color: IVORY40 }}>Precio actualizado en Mercado Libre</span>
+                  )}
                   <a
                     href={`/suplementos/ir/${p.slug}?o=catalogo`}
                     target="_blank"
@@ -138,7 +163,8 @@ export default async function SuplementosPage({
                   </a>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         )}
 
