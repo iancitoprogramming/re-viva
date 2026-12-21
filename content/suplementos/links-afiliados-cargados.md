@@ -1,5 +1,14 @@
 # Links de afiliado — generados 2026-11-04
 
+## Revisión 2026-12-21
+
+Revisión semanal de los 14 links de la migración `20261104000100_catalogo_segun_research` (leída de `main`). 13 responden 200 y caen en `/social/goldenvalhalla` con el producto destacado y su precio. 1 roto.
+
+- **Link roto:** `botella` (https://meli.la/29c6HHD) responde 200 pero redirige a `/social/goldenvalhalla/lists` y no trae el bloque del producto destacado (ni "Ir a producto"). Reintentado tras unos segundos con el mismo resultado: la publicación se dio de baja o el link ya no apunta a ella. Hay que generar el reemplazo a mano desde https://www.mercadolibre.com.ar/afiliados/linkbuilder con la cuenta IGZTRAINER (necesita sesión iniciada).
+- **Precios movidos >15% vs. referencia de la migración:** `balanza-cocina` $16.999 → $22.999 (+35,3%); `balanza-personal` $26.000 → $31.075 (+19,5%); `omega-3` $31.999 → $37.999 (+18,8%); `beta-alanina` $33.099 → $38.257 (+15,6%).
+- Movimientos menores (<15%), actualizados abajo: creatina $75.900 (+6,6%), whey $108.000 (+5,9%), colageno $31.350 (+2,5%), vitamina-c $53.900 (+3,1%), magnesio $18.000 (+3,1%), electrolitos $43.999 (+3,1%), shaker $15.500 (−11,2%), cinta-metrica $19.139 (−7,9%), vitamina-d $33.000 (0%).
+- No verificados: ninguno (salvo `botella`, que está roto).
+
 ## Revisión 2026-11-16
 
 Revisión semanal de los 14 links de la migración `20261104000100_catalogo_segun_research` (leída de `main`). Los 14 responden 200 y caen en `/social/goldenvalhalla` con el producto destacado y su precio. Precio extraído del título del producto destacado.
@@ -120,7 +129,7 @@ Sin link. El motor recomienda café.
 | `cinta-metrica` | Cinta Métrica Corporal F For Medir Cintura | $16.500 | https://meli.la/2pvTHTr |
 | `shaker` | Shaker ENA Sport Bottle 600 Ml — bola mezcladora, tapa flip-top, libre de BPA | $20.676 | https://meli.la/2cg2LnX |
 | `shaker` | Vaso Batidor Shaker 600ml Con Resorte Mezclador (rojo) | $14.999 | https://meli.la/2qTqC9t |
-| `botella` | Botella Acero Inoxidable MTL 1 Litro Térmica Doble Pared | $20.990 | https://meli.la/29c6HHD |
+| `botella` | Botella Acero Inoxidable MTL 1 Litro Térmica Doble Pared | ⚠️ link caído (ver revisión 2026-12-21) | https://meli.la/29c6HHD |
 | `botella` | Botella Térmica Southport By Gadnic 1 Litro Acero Inox, 3 tapas | $31.647 | https://meli.la/1LY8mYV |
 
 > Ninguna de las botellas de 1 L que aparecen primero trae marcas de medición —
