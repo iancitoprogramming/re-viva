@@ -9,12 +9,13 @@ export const WHATSAPP_CONSULTA   = `https://wa.me/${WHATSAPP_NUMBER}?text=${enco
 
 // Con la base apagada no hay registro ni checkout: toda compra se cierra por WhatsApp.
 export const PLAN_CTA_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Ian, quiero empezar con REVIVA. ¿Qué plan me recomendás?')}`
-export const WHATSAPP_LINK_PAGO = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Ian, quiero pagar con Mercado Pago. ¿Me pasás el link?')}`
 
 // CTA de un plan: WhatsApp con el nombre y el precio ya escritos.
 export function planCtaHref(planKey: PlanMPKey): string {
   const { titulo, monto } = PLANES_MP[planKey]
-  const texto = `Hola Ian, me interesa: ${titulo} ($${monto.toLocaleString('es-AR')}).`
+  const transferencia = PRECIO_TRANSFERENCIA[planKey]
+  const precio = `$${(transferencia ?? monto).toLocaleString('es-AR')}${transferencia ? ' por transferencia' : ''}`
+  const texto = `Hola Ian, me interesa: ${titulo} (${precio}).`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`
 }
 

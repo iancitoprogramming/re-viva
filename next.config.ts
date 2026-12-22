@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/entrenadores', destination: '/curso-rentable', permanent: true },
+      // Mercado Pago desactivado (22/12/2026): se cobra por transferencia y WhatsApp.
+      // Para reactivarlo, sacar estos dos redirects.
+      { source: '/checkout', destination: '/#planes', permanent: false },
+      { source: '/pendiente', destination: '/#pagos', permanent: false },
     ]
   },
 };

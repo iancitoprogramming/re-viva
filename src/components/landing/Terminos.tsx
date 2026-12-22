@@ -6,7 +6,6 @@ const IVORY50 = 'rgba(245,242,231,0.50)'
 const DIVIDER = 'rgba(201,168,76,0.10)'
 
 const terminos = [
-  'Débito automático: cancelás cuando quieras desde Mercado Pago o por WhatsApp.',
   '10 días de arrepentimiento y garantía Re-Viva de 30 días en planes con seguimiento.',
   'El espacio presencial reserva agenda mensual.',
   'Las ausencias no modifican automaticamente el valor del plan.',
