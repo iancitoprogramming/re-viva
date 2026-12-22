@@ -3,7 +3,7 @@
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PLANES_MP } from '@/lib/constants'
+import { PLANES_MP, planCtaHref } from '@/lib/constants'
 import LandingHeader from '@/components/landing/LandingHeader'
 import LandingFooter from '@/components/landing/LandingFooter'
 
@@ -150,7 +150,9 @@ export default function CursoRentablePage() {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <Link
-              href={`/checkout?plan=ebook-rentable`}
+              href={planCtaHref('ebook-rentable')}
+            target="_blank"
+            rel="noopener noreferrer"
               className="bg-[#C9A84C] hover:bg-[#b8943d] text-[#0a0a08] font-bold text-base px-8 py-4 rounded-xl transition-all shadow-2xl shadow-[#C9A84C]/20 hover:shadow-[#C9A84C]/40"
             >
               Quiero acceder al curso →
@@ -280,7 +282,9 @@ export default function CursoRentablePage() {
             </p>
           )}
           <Link
-            href={`/checkout?plan=ebook-rentable`}
+            href={planCtaHref('ebook-rentable')}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-[#C9A84C] hover:bg-[#b8943d] text-[#0a0a08] font-bold text-lg px-10 py-5 rounded-xl transition-all shadow-2xl shadow-[#C9A84C]/30 hover:shadow-[#C9A84C]/50"
           >
             Comprar ahora →
@@ -331,7 +335,9 @@ export default function CursoRentablePage() {
             Si lo que venís haciendo no te trae los resultados que querés, tiene sentido cambiar el método.
           </p>
           <Link
-            href={`/checkout?plan=ebook-rentable`}
+            href={planCtaHref('ebook-rentable')}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-[#C9A84C] hover:bg-[#b8943d] text-[#0a0a08] font-bold text-lg px-10 py-5 rounded-xl transition-all shadow-2xl shadow-[#C9A84C]/30"
           >
             Acceder al curso por ${plan.monto.toLocaleString('es-AR')}

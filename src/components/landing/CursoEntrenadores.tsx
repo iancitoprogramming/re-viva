@@ -3,7 +3,7 @@
 // Diseño intencionalmente distinto (casi negro + dorado) para marcar el cambio de audiencia.
 
 import Link from 'next/link'
-import { PLANES_MP } from '@/lib/constants'
+import { PLANES_MP, planCtaHref } from '@/lib/constants'
 
 const GOLD    = '#C9A84C'
 const IVORY   = '#F5F2E7'
@@ -121,7 +121,9 @@ export default function CursoEntrenadores() {
             {!tieneDescuento && <div className="mb-6" />}
 
             <Link
-              href="/checkout?plan=ebook-rentable"
+              href={planCtaHref('ebook-rentable')}
+            target="_blank"
+            rel="noopener noreferrer"
               className="block text-center font-bold py-4 rounded-xl text-base transition-all active:scale-[0.98] mb-3"
               style={{ background: GOLD, color: '#0a0a08' }}
             >

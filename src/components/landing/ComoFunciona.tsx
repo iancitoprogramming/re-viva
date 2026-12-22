@@ -6,12 +6,12 @@ const pasos = [
   {
     num: '01',
     titulo: 'Primero elegís el plan',
-    desc: 'Revisás los precios acá abajo, elegís el que mejor se adapta a tu objetivo y hacés clic en "Quiero este plan". Sin cuenta previa.',
+    desc: 'Revisás los precios acá abajo, elegís el que mejor se adapta a tu objetivo y hacés clic en "Quiero este plan".',
   },
   {
     num: '02',
-    titulo: 'Después te registrás y completás tu perfil',
-    desc: 'Creás tu cuenta y respondés preguntas sobre tu cuerpo, hábitos y objetivo. El motor IGZ analiza tu situación. Tarda menos de 5 minutos.',
+    titulo: 'Me escribís por WhatsApp',
+    desc: 'El mensaje ya sale con el plan que elegiste. Te hago unas preguntas sobre tu cuerpo, tus hábitos y tu objetivo.',
   },
   {
     num: '03',

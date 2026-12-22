@@ -62,6 +62,8 @@ export default function CTAFinal() {
         <div data-reveal-child className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-8">
           <Link
             href={PLAN_CTA_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto inline-block font-semibold px-10 py-4 rounded-2xl text-base transition-all duration-200 active:scale-[0.98] text-center shadow-md hero-cta-gold"
             style={{ background: GOLD, color: '#0a0a08' }}
           >

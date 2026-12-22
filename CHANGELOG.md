@@ -2,6 +2,12 @@
 
 Versiones del sitio en producción (`https://www.revivabyigz.com`). Cómo se numeran: `CLAUDE.md` §11, "Versiones".
 
+## 1.3.0 — sin publicar
+
+- **Las compras se cierran por WhatsApp.** Los botones de planes, ebooks y curso abren un chat con el plan y el precio ya escritos. La base está apagada, así que el registro y el checkout no funcionan.
+- **Precios de diciembre 2026.** Cambian Online ($93.000), Online + 1 clase ($155.150) y sus trimestrales ($251.000 y $419.000). Se muestra el precio por transferencia en todos los planes mensuales.
+- **"Suplementos" sale del menú, del pie y del sitemap**, porque la página necesita la base.
+
 ## 1.2.0 — 2026-11-20
 
 Formulario de ingreso (`/ingreso`), tras recorrerlo completo desde el celular:

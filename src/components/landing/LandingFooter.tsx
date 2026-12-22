@@ -40,7 +40,6 @@ export default function LandingFooter() {
           {[
             { href: '/#planes',     label: 'Planes' },
             { href: '/#pagos',      label: 'Pagos' },
-            { href: '/suplementos', label: 'Suplementos' },
             { href: '/terminos',    label: 'Términos' },
             { href: INSTAGRAM_URL,  label: 'Instagram', external: true },
             { href: '/login',       label: 'Ingresar' },

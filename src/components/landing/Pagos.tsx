@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ALIAS, WHATSAPP_COMPROBANTE } from '@/lib/constants'
+import { ALIAS, WHATSAPP_COMPROBANTE, WHATSAPP_LINK_PAGO } from '@/lib/constants'
 
 const GOLD    = '#C9A84C'
 const IVORY   = '#F5F2E7'
@@ -135,14 +135,16 @@ export default function Pagos() {
               </div>
             </div>
             <p className="text-xs leading-relaxed mb-4" style={{ color: IVORY60 }}>
-              Pagás online de forma segura. El pago se acredita automáticamente y activamos tu plan.
+              Te paso el link de pago por WhatsApp. Cuando se acredita, activamos tu plan.
             </p>
             <a
-              href="/checkout"
+              href={WHATSAPP_LINK_PAGO}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 text-white py-2.5 rounded-xl font-semibold text-sm transition-all active:scale-[0.98]"
               style={{ background: '#009EE3' }}
             >
-              Pagar con Mercado Pago →
+              Pedir link de pago →
             </a>
           </div>
 
