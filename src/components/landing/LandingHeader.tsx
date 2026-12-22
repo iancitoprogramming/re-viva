@@ -71,16 +71,6 @@ export default function LandingHeader() {
             Planes
           </Link>
           <Link
-            href="/suplementos"
-            className="hidden sm:block text-xs tracking-wider uppercase transition-colors duration-200"
-            style={{ color: IVORY40 }}
-            onMouseEnter={e => (e.currentTarget.style.color = IVORY70)}
-            onMouseLeave={e => (e.currentTarget.style.color = IVORY40)}
-          >
-            Suplementos
-          </Link>
-
-          <Link
             href="/curso-rentable"
             className="hidden md:block text-xs tracking-wider uppercase transition-colors duration-200"
             style={{ color: IVORY40 }}

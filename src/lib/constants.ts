@@ -7,13 +7,16 @@ export const ALIAS = 'REVIVA.IGZ'
 export const WHATSAPP_COMPROBANTE = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Ian, te envío mi comprobante de pago para comenzar con REVIVA.')}`
 export const WHATSAPP_CONSULTA   = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Ian, tengo una consulta sobre REVIVA.')}`
 
-export const PLAN_CTA_HREF = '/login?modo=registro'
+// Con la base apagada no hay registro ni checkout: toda compra se cierra por WhatsApp.
+export const PLAN_CTA_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Ian, quiero empezar con REVIVA. ¿Qué plan me recomendás?')}`
 
-// CTA de un plan: registro → cuestionario → /pendiente, arrastrando el plan elegido
-// (login honra `redirect`, onboarding reenvía `plan` a /pendiente).
-export function planCtaHref(planKey?: string): string {
-  if (!planKey) return PLAN_CTA_HREF
-  return `${PLAN_CTA_HREF}&redirect=${encodeURIComponent(`/onboarding?plan=${planKey}`)}`
+// CTA de un plan: WhatsApp con el nombre y el precio ya escritos.
+export function planCtaHref(planKey: PlanMPKey): string {
+  const { titulo, monto } = PLANES_MP[planKey]
+  const transferencia = PRECIO_TRANSFERENCIA[planKey]
+  const precio = `$${(transferencia ?? monto).toLocaleString('es-AR')}${transferencia ? ' por transferencia' : ''}`
+  const texto = `Hola Ian, me interesa: ${titulo} (${precio}).`
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`
 }
 
 // ─── Links de suscripción de Mercado Pago (débito automático) ────────────────
@@ -59,13 +62,19 @@ export const WHATSAPP_COMPRA_DFY = `https://wa.me/${WHATSAPP_NUMBER}?text=${enco
 export const WHATSAPP_VIDEOLLAMADA = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Ian, quiero agendar la videollamada para armar la compra / revisar mi plan.')}`
 
 // ─── Precio por transferencia bancaria ──────────────────────────────────────
-// 6% menos que tarjeta/efectivo, redondeado al mil. Solo aplica al presencial
-// individual: en grupo y en los online el precio es uno solo.
+// Lista de diciembre 2026. Aplica a los planes mensuales; el trimestral tiene
+// precio único (el 10% off no se acumula con la bonificación por transferencia).
 export const PRECIO_TRANSFERENCIA: Record<string, number> = {
   'individual-2x-mensual': 195000,
   'individual-3x-mensual': 293000,
   'individual-4x-mensual': 391000,
   'individual-5x-mensual': 489000,
+  'duo-2x-mensual': 137000,
+  'duo-3x-mensual': 205000,
+  'trio-2x-mensual': 117000,
+  'trio-3x-mensual': 176000,
+  'online-mensual': 88000,
+  'online-presencial-mensual': 145000,
 }
 
 // Valor de la clase suelta, para mostrar el "precio por clase" en la landing.
@@ -82,25 +91,25 @@ export const PLANES_MP = {
   'online-mensual': {
     titulo: 'Plan Online 100% — Mensual',
     descripcion: 'Seguimiento nutricional y de entrenamiento completo desde donde estés.',
-    monto: 88000,
+    monto: 93000,
     badge: 'Mensual',
   },
   'online-presencial-mensual': {
     titulo: 'Plan Online + Presencial — Mensual',
     descripcion: 'Plan online con 1 clase presencial por semana incluida.',
-    monto: 110000,
+    monto: 155150,
     badge: 'Mensual',
   },
   'online-trimestral': {
     titulo: 'Plan Online 100% — Trimestral',
     descripcion: 'El compromiso que construye hábitos reales. 3 meses.',
-    monto: 236500,
+    monto: 251000,
     badge: 'Trimestral',
   },
   'online-presencial-trimestral': {
     titulo: 'Plan Online + Presencial — Trimestral',
     descripcion: 'Plan trimestral con 1 clase presencial semanal.',
-    monto: 269500,
+    monto: 419000,
     badge: 'Trimestral',
   },
   // ─── Presencial individual — mensual ───

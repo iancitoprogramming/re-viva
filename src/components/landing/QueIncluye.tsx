@@ -121,6 +121,8 @@ export default function QueIncluye() {
           </div>
           <Link
             href={PLAN_CTA_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex-shrink-0 font-semibold px-6 py-3 rounded-xl text-sm transition-all active:scale-[0.98] whitespace-nowrap hero-cta-gold"
             style={{ background: GOLD, color: '#0a0a08' }}
           >

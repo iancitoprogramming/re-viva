@@ -69,8 +69,8 @@ export default function ContactPage() {
 
           <p className="text-center text-ink-muted text-sm mt-8">
             ¿Listo para empezar?{' '}
-            <Link href="/login?modo=registro" className="text-primary font-semibold hover:underline">
-              Crear cuenta
+            <Link href="/#planes" className="text-primary font-semibold hover:underline">
+              Ver planes
             </Link>
           </p>
 

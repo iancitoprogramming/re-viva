@@ -9,10 +9,10 @@ import { PLANES_MP, type PlanMPKey } from '@/lib/constants'
 
 const PLANES_VISIBLES: { key: PlanMPKey; label: string; precio: string }[] = [
   { key: 'on-demand',                    label: 'On Demand',                          precio: '$33.000 pago único'   },
-  { key: 'online-mensual',               label: 'Online 100% — Mensual',              precio: '$88.000/mes'          },
-  { key: 'online-presencial-mensual',    label: 'Online + Presencial — Mensual',      precio: '$110.000/mes'         },
-  { key: 'online-trimestral',            label: 'Online 100% — Trimestral',           precio: '$236.500/3 meses'     },
-  { key: 'online-presencial-trimestral', label: 'Online + Presencial — Trimestral',   precio: '$269.500/3 meses'     },
+  { key: 'online-mensual',               label: 'Online 100% — Mensual',              precio: '$93.000/mes'          },
+  { key: 'online-presencial-mensual',    label: 'Online + Presencial — Mensual',      precio: '$155.150/mes'         },
+  { key: 'online-trimestral',            label: 'Online 100% — Trimestral',           precio: '$251.000/3 meses'     },
+  { key: 'online-presencial-trimestral', label: 'Online + Presencial — Trimestral',   precio: '$419.000/3 meses'     },
   { key: 'individual-2x-mensual',        label: 'Individual 2×/semana — Mensual',     precio: '$208.000/mes'         },
   { key: 'individual-3x-mensual',        label: 'Individual 3×/semana — Mensual',     precio: '$312.000/mes'         },
   { key: 'individual-4x-mensual',        label: 'Individual 4×/semana — Mensual',     precio: '$416.000/mes'         },

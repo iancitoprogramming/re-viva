@@ -25,7 +25,7 @@ const EBOOKS = [
     descripcion:     'El sistema completo para que ser entrenador deje de ser un hobby y se transforme en un negocio real. Captación, conversión, retención y modelo de ingresos escalable.',
     disclaimer:      null,
     items:           ['5 capítulos + bonus aplicables desde el día 1', 'Cómo salir del modelo hora-cobrada-hora-trabajada', 'Retención y modelo de ingresos escalable', 'Plantillas de mensajes incluidas', 'Entrega por WhatsApp · Garantía 7 días'],
-    href:            '/checkout?plan=ebook-rentable',
+    href:            planCtaHref('ebook-rentable'),
     cover:           null as string | null,
     precio:          '$54.890',
     precioOriginal:  '$87.890' as string | null,
@@ -39,7 +39,7 @@ const EBOOKS = [
     descripcion:     'El programa de entrenamiento de Ryan Humiston. Planificación estructurada, progresión semana a semana y técnica detallada para hipertrofia real.',
     disclaimer:      '⚠ Contenido meramente informativo. No es un producto oficial ni está afiliado a la marca.',
     items:           ['Programa completo de hipertrofia', 'Progresión semanal estructurada', 'Técnica por ejercicio', 'Planificación por objetivo', 'Entrega inmediata por WhatsApp'],
-    href:            '/checkout?plan=ebook-ryan-humiston',
+    href:            planCtaHref('ebook-ryan-humiston'),
     cover:           null as string | null,
     precio:          '$21.890',
     precioOriginal:  null,
@@ -53,7 +53,7 @@ const EBOOKS = [
     descripcion:     'Guía completa de entrenamiento de glúteos. Ejercicios, series, progresión y técnica para resultados reales y sostenibles.',
     disclaimer:      null,
     items:           ['Programa enfocado en glúteos', 'Ejercicios con y sin máquinas', 'Progresión semana a semana', 'Técnica detallada por ejercicio', 'Entrega inmediata por WhatsApp'],
-    href:            '/checkout?plan=ebook-gluteos',
+    href:            planCtaHref('ebook-gluteos'),
     cover:           null as string | null,
     precio:          '$21.890',
     precioOriginal:  null,
@@ -81,68 +81,68 @@ const planOnDemand = {
 
 const planesOnline = [
   {
-    key: 'online-mensual',
+    key: 'online-mensual' as const,
     nombre: 'Online 100%',
     duracion: 'Mensual',
-    precio: '$88.000',
+    precio: '$93.000',
     unidad: '/ mes',
     desc: 'Seguimiento alimentario, guía de entrenamiento y hábitos saludables.',
     detalle: null,
   },
   {
-    key: 'online-presencial-mensual',
+    key: 'online-presencial-mensual' as const,
     nombre: 'Online + Presencial',
     duracion: 'Mensual',
-    precio: '$110.000',
+    precio: '$155.150',
     unidad: '/ mes',
     desc: 'Plan online con 1 clase presencial por semana incluida.',
     detalle: null,
   },
   {
-    key: 'online-trimestral',
+    key: 'online-trimestral' as const,
     nombre: 'Online 100%',
     duracion: 'Trimestral',
-    precio: '$236.500',
+    precio: '$251.000',
     unidad: '3 meses',
     desc: 'El compromiso que construye hábitos reales.',
-    detalle: '≈ $78.800 por mes',
+    detalle: '≈ $83.700 por mes',
   },
   {
-    key: 'online-presencial-trimestral',
+    key: 'online-presencial-trimestral' as const,
     nombre: 'Online + Presencial',
     duracion: 'Trimestral',
-    precio: '$269.500',
+    precio: '$419.000',
     unidad: '3 meses',
     desc: 'Plan trimestral con 1 clase presencial semanal.',
-    detalle: '≈ $89.800 por mes',
+    detalle: '≈ $139.700 por mes',
   },
 ]
 
 const presencial = {
   individual: {
     mensual: [
-      { key: 'individual-2x-mensual', sesiones: '2 veces por semana', precio: '$208.000', unidad: 'mes', detalle: null as string | null },
-      { key: 'individual-3x-mensual', sesiones: '3 veces por semana', precio: '$312.000', unidad: 'mes', detalle: null as string | null },
-      { key: 'individual-4x-mensual', sesiones: '4 veces por semana', precio: '$416.000', unidad: 'mes', detalle: null as string | null },
-      { key: 'individual-5x-mensual', sesiones: '5 veces por semana', precio: '$520.000', unidad: 'mes', detalle: null as string | null },
+      { key: 'individual-2x-mensual' as const, sesiones: '2 veces por semana', precio: '$208.000', unidad: 'mes', detalle: null as string | null },
+      { key: 'individual-3x-mensual' as const, sesiones: '3 veces por semana', precio: '$312.000', unidad: 'mes', detalle: null as string | null },
+      { key: 'individual-4x-mensual' as const, sesiones: '4 veces por semana', precio: '$416.000', unidad: 'mes', detalle: null as string | null },
+      { key: 'individual-5x-mensual' as const, sesiones: '5 veces por semana', precio: '$520.000', unidad: 'mes', detalle: null as string | null },
     ],
     trimestral: [
-      { key: 'individual-2x-trimestral', sesiones: '2 veces por semana', precio: '$561.600', unidad: '3 meses', detalle: '≈ $187.200 por mes' as string | null },
-      { key: 'individual-3x-trimestral', sesiones: '3 veces por semana', precio: '$842.400', unidad: '3 meses', detalle: '≈ $280.800 por mes' as string | null },
-      { key: 'individual-4x-trimestral', sesiones: '4 veces por semana', precio: '$1.123.200', unidad: '3 meses', detalle: '≈ $374.400 por mes' as string | null },
-      { key: 'individual-5x-trimestral', sesiones: '5 veces por semana', precio: '$1.404.000', unidad: '3 meses', detalle: '≈ $468.000 por mes' as string | null },
+      { key: 'individual-2x-trimestral' as const, sesiones: '2 veces por semana', precio: '$561.600', unidad: '3 meses', detalle: '≈ $187.200 por mes' as string | null },
+      { key: 'individual-3x-trimestral' as const, sesiones: '3 veces por semana', precio: '$842.400', unidad: '3 meses', detalle: '≈ $280.800 por mes' as string | null },
+      { key: 'individual-4x-trimestral' as const, sesiones: '4 veces por semana', precio: '$1.123.200', unidad: '3 meses', detalle: '≈ $374.400 por mes' as string | null },
+      { key: 'individual-5x-trimestral' as const, sesiones: '5 veces por semana', precio: '$1.404.000', unidad: '3 meses', detalle: '≈ $468.000 por mes' as string | null },
     ],
   },
   duo: {
     mensual: [
-      { key: 'duo-2x-mensual', sesiones: '2 veces por semana', precio: '$145.600', unidad: 'mes', detalle: 'por persona' as string | null },
-      { key: 'duo-3x-mensual', sesiones: '3 veces por semana', precio: '$218.400', unidad: 'mes', detalle: 'por persona' as string | null },
+      { key: 'duo-2x-mensual' as const, sesiones: '2 veces por semana', precio: '$145.600', unidad: 'mes', detalle: 'por persona' as string | null },
+      { key: 'duo-3x-mensual' as const, sesiones: '3 veces por semana', precio: '$218.400', unidad: 'mes', detalle: 'por persona' as string | null },
     ],
   },
   trios: {
     mensual: [
-      { key: 'trio-2x-mensual', sesiones: '2 veces por semana', precio: '$124.800', unidad: 'mes', detalle: 'por persona' as string | null },
-      { key: 'trio-3x-mensual', sesiones: '3 veces por semana', precio: '$187.200', unidad: 'mes', detalle: 'por persona' as string | null },
+      { key: 'trio-2x-mensual' as const, sesiones: '2 veces por semana', precio: '$124.800', unidad: 'mes', detalle: 'por persona' as string | null },
+      { key: 'trio-3x-mensual' as const, sesiones: '3 veces por semana', precio: '$187.200', unidad: 'mes', detalle: 'por persona' as string | null },
     ],
   },
 }
@@ -265,6 +265,8 @@ export default function PlanesTabs() {
               </div>
               <Link
                 href={planCtaHref('on-demand')}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="block text-center font-semibold py-3.5 rounded-xl text-sm transition-all active:scale-[0.98]"
                 style={{ background: GOLD, color: '#0a0a08' }}
               >
@@ -307,6 +309,11 @@ export default function PlanesTabs() {
                   </span>
                   <span className="text-sm" style={{ color: IVORY40 }}>{plan.unidad}</span>
                 </div>
+                {PRECIO_TRANSFERENCIA[plan.key] && (
+                  <p className="text-xs mt-1" style={{ color: IVORY40 }}>
+                    o ${PRECIO_TRANSFERENCIA[plan.key].toLocaleString('es-AR')} por transferencia
+                  </p>
+                )}
                 {plan.detalle && (
                   <p className="text-xs font-medium mt-1" style={{ color: GOLD }}>
                     {plan.detalle}
@@ -316,6 +323,8 @@ export default function PlanesTabs() {
 
               <Link
                 href={planCtaHref(plan.key)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-center font-semibold py-3 rounded-xl text-sm transition-all"
                 style={{
                   background: 'rgba(201,168,76,0.10)',
@@ -469,6 +478,8 @@ export default function PlanesTabs() {
 
                 <a
                   href={eb.href}
+                target="_blank"
+                rel="noopener noreferrer"
                   className="block text-center font-semibold py-3.5 rounded-xl text-sm transition-all active:scale-[0.98]"
                   style={{ background: GOLD, color: '#0a0a08' }}
                 >
@@ -566,7 +577,9 @@ export default function PlanesTabs() {
                 )}
 
                 <Link
-                  href={`/checkout?plan=${plan.key}`}
+                  href={planCtaHref(plan.key)}
+                target="_blank"
+                rel="noopener noreferrer"
                   className="text-center font-semibold py-3 rounded-xl text-sm transition-all"
                   style={{
                     background: 'rgba(201,168,76,0.10)',

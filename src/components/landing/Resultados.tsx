@@ -73,6 +73,8 @@ export default function Resultados() {
               </a>
               <Link
                 href={PLAN_CTA_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 font-semibold px-6 py-3 rounded-xl text-sm transition-all"
                 style={{
                   border: `1px solid ${BORDER}`,
