@@ -2,6 +2,12 @@
 
 Versiones del sitio en producción (`https://www.revivabyigz.com`). Cómo se numeran: `CLAUDE.md` §11, "Versiones".
 
+## 1.4.0 — sin publicar (PR en borrador)
+
+- **Suplementos con foto y precio.** Cada tarjeta de `/suplementos` muestra la foto del producto de Mercado Libre (cuadrada, sobre blanco, como en Club de Piel) y el precio grande con su fecha ("precio al 7/12"). Si el precio tiene más de 30 días sin actualizar, no se muestra el número.
+- **Admin de suplementos:** campo de foto con vista previa (se pega la URL de la imagen grande de la publicación), el precio se puede pegar tal cual de ML (`$ 24.693`), y cada producto avisa "Sin foto" / "Sin precio". La fecha de relevamiento sólo se mueve si cambia el precio o el link.
+- La página sigue fuera del menú hasta que la base vuelva a estar activa.
+
 ## 1.3.0 — 2026-12-22
 
 - **Las compras se cierran por WhatsApp.** Los botones de planes, ebooks y curso abren un chat con el plan y el precio ya escritos. La base está apagada, así que el registro y el checkout no funcionan.

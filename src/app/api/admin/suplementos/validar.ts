@@ -1,6 +1,7 @@
 // Validación compartida de alta/edición de suplementos (admin).
 
 import { OBJETIVOS_SUPLEMENTO, type ObjetivoSuplementoValue } from '@/lib/suplementos'
+import { MOTIVO, normalizarImagen, normalizarPrecio } from '@/lib/suplementos/relevamiento'
 
 const TEXTOS = ['nombre', 'paraQueSirve', 'aQuienSeRecomienda', 'comoSeUsa'] as const
 const OPCIONALES = ['marca', 'linkAfiliado', 'imagenUrl'] as const
@@ -26,6 +27,13 @@ export function datosSuplemento(body: Record<string, unknown>, esAlta: boolean):
     const v = String(body[k] ?? '').trim()
     data[k] = v || null
   }
+  // La foto se pega desde la publicación de ML y se guarda en la variante cuadrada
+  // de las tarjetas (mismo esquema que Club de Piel).
+  if (typeof data.imagenUrl === 'string') {
+    const img = normalizarImagen(data.imagenUrl)
+    if ('error' in img) return { error: MOTIVO[img.error] }
+    data.imagenUrl = img.url
+  }
   if (typeof data.linkAfiliado === 'string' && !/^https:\/\//.test(data.linkAfiliado)) {
     return { error: 'El link de afiliado tiene que empezar con https://' }
   }
@@ -37,8 +45,13 @@ export function datosSuplemento(body: Record<string, unknown>, esAlta: boolean):
     return { error: 'Elegí al menos un objetivo.' }
   }
   if (body.precioArs !== undefined) {
-    const n = Number(body.precioArs)
-    data.precioArs = body.precioArs === '' || body.precioArs === null || !Number.isFinite(n) ? null : n
+    if (body.precioArs === '' || body.precioArs === null) {
+      data.precioArs = null
+    } else {
+      const p = normalizarPrecio(typeof body.precioArs === 'number' ? body.precioArs : String(body.precioArs))
+      if ('error' in p) return { error: MOTIVO[p.error] }
+      data.precioArs = p.precio
+    }
   }
   if (body.prioridad !== undefined) data.prioridad = Math.round(Number(body.prioridad) || 0)
   if (body.activo !== undefined) data.activo = body.activo === true
