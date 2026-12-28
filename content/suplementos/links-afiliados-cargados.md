@@ -1,5 +1,15 @@
 # Links de afiliado — generados 2026-11-04
 
+## Revisión 2026-12-28
+
+Revisión semanal de los 14 links de la migración `20261104000100_catalogo_segun_research` (leída de `main`). Precio extraído del producto destacado de `/social/goldenvalhalla`; referencia = precio de la migración.
+
+- **Link roto:** `botella` (https://meli.la/29c6HHD) — en 3 intentos (con 8 s de espera) redirige a `/social/goldenvalhalla/lists`, sin bloque de producto destacado ni "Ir a producto". Los otros 13 funcionan en la misma tanda, así que no es bloqueo por scraping: la publicación parece dada de baja. Hay que generar el reemplazo a mano.
+- **Precios movidos >15% vs. referencia:** `balanza-cocina` $16.999 → $22.999 (+35,3%); `omega-3` $31.999 → $37.999 (+18,8%); `balanza-personal` $26.000 → $31.075 (+19,5%).
+- Movimientos menores (<15%), actualizados abajo: cinta-metrica $19.750 (−5,0%), shaker $16.110 (−7,7%), creatina $75.900 (+6,6%), whey $108.000 (+5,9%), vitamina-d $34.919 (+5,8%), colageno $32.499 (+6,2%), vitamina-c $53.900 (+3,1%), magnesio $18.130 (+3,8%), electrolitos $43.999 (+3,1%), beta-alanina $35.358 (+6,8%).
+- Los otros 12 links responden 200, caen en `/social/goldenvalhalla` con producto destacado.
+- No verificados: ninguno.
+
 ## Revisión 2026-11-16
 
 Revisión semanal de los 14 links de la migración `20261104000100_catalogo_segun_research` (leída de `main`). Los 14 responden 200 y caen en `/social/goldenvalhalla` con el producto destacado y su precio. Precio extraído del título del producto destacado.
@@ -71,7 +81,7 @@ Revisión semanal de los 14 links de la migración `20261104000100_catalogo_segu
 |---|---|---|---|
 | `omega-3` | Omega 3 OMAPURE 120 Cápsulas Blandas EPA DHA Premium | $72.812 | https://meli.la/2MobExq |
 | `omega-3` | Natier Pack Omega 3 Omega-3 EPA + DHA Cápsulas | $74.300 | https://meli.la/1E8hAkk |
-| `omega-3` | Omega 3 2000mg Libre de Metales Pesados 60 Cáps — **EPA 360mg + DHA 240mg** | $31.999 | https://meli.la/2rB7hA5 |
+| `omega-3` | Omega 3 2000mg Libre de Metales Pesados 60 Cáps — **EPA 360mg + DHA 240mg** | $37.999 | https://meli.la/2rB7hA5 |
 
 > El tercero es el único de los tres que declara EPA y DHA en el título (600 mg por cápsula).
 > Los otros dos siguen pendientes de abrir la etiqueta — criterio 4 del research.
@@ -93,14 +103,14 @@ Sin link. El motor recomienda café.
 | Slug | Producto | Precio | Link |
 |---|---|---|---|
 | `colageno` | Péptidos De Colágeno Hidrolizado 300g 100% Puro 30 Porciones Sin Sabor | $43.663 | https://meli.la/12gZ9mT |
-| `colageno` | Colágeno Hidrolizado Bebible 300g Sin TACC WPN Sin Sabor | $30.600 | https://meli.la/2NSpyL7 |
+| `colageno` | Colágeno Hidrolizado Bebible 300g Sin TACC WPN Sin Sabor | $32.499 | https://meli.la/2NSpyL7 |
 | `vitamina-c` | Vitamina C Nature Made 500 Mg 100 Tabletas Importada | $53.900 | https://meli.la/1xu4Jyt |
 | `vitamina-c` | Natuliv Vitamina C Comprimidos X 30 Unidades Sin Sabor | $5.900 | https://meli.la/2tUkD3G |
-| `magnesio` | Bisglicinato de Magnesio ENA Sport Wellness Series x 60 cáps | $19.125 | https://meli.la/2aDaTvq |
+| `magnesio` | Bisglicinato de Magnesio ENA Sport Wellness Series x 60 cáps | $18.130 | https://meli.la/2aDaTvq |
 | `magnesio` | Magnesio Bisglicinato Vegano Pack X 2 Natier X 50 Cápsulas | $41.999 | https://meli.la/1PoaVLw |
 | `electrolitos` | Electrolitos en Polvo Sin Azúcar 150g — 30 porciones, sodio/potasio/magnesio + vit C | $43.999 | https://meli.la/2s38CMt |
 | `electrolitos` | Polvo Electrolitos Vegano Sin Azúcar Venture Pal 170g | $59.999 | https://meli.la/2q2feym |
-| `beta-alanina` | Beta Alanine 100% Pure X 300 Grs — Star Nutrition Sin Sabor | $36.436 | https://meli.la/1FVecYD |
+| `beta-alanina` | Beta Alanine 100% Pure X 300 Grs — Star Nutrition Sin Sabor | $35.358 | https://meli.la/1FVecYD |
 | `beta-alanina` | Beta Alanina Swork Nutrition Polvo 300g Frasco Neutro | $21.436 | https://meli.la/29wzEpu |
 
 > Magnesio: los dos son bisglicinato, ninguno es óxido. ✔
@@ -114,11 +124,11 @@ Sin link. El motor recomienda café.
 |---|---|---|---|
 | `balanza-cocina` | Balanza De Cocina Digital Gadnic 5kg — Precisión 1g, LCD, **función tara**, puesta en cero | $22.999 | https://meli.la/1zauWn6 |
 | `balanza-cocina` | Balanza De Cocina Gadnic Digital 5kg — Precisión 1g, vidrio templado, LCD, **función tara** | $32.799 | https://meli.la/2ri2BwR |
-| `balanza-personal` | Balanza Digital Personal Slim Silfab BD-P200 (sin medición de grasa) | $28.250 | https://meli.la/1KWJyYi |
+| `balanza-personal` | Balanza Digital Personal Slim Silfab BD-P200 (sin medición de grasa) | $31.075 | https://meli.la/1KWJyYi |
 | `balanza-personal` | Balanza Digital Personal Ultra Prex Silfab BD-P202 (sin medición de grasa) | $29.300 | https://meli.la/2nXdY8w |
-| `cinta-metrica` | Cinta Antropométrica BMI Retráctil (traba, se mide solo) | $20.790 | https://meli.la/2tDdiFF |
+| `cinta-metrica` | Cinta Antropométrica BMI Retráctil (traba, se mide solo) | $19.750 | https://meli.la/2tDdiFF |
 | `cinta-metrica` | Cinta Métrica Corporal F For Medir Cintura | $16.500 | https://meli.la/2pvTHTr |
-| `shaker` | Shaker ENA Sport Bottle 600 Ml — bola mezcladora, tapa flip-top, libre de BPA | $20.676 | https://meli.la/2cg2LnX |
+| `shaker` | Shaker ENA Sport Bottle 600 Ml — bola mezcladora, tapa flip-top, libre de BPA | $16.110 | https://meli.la/2cg2LnX |
 | `shaker` | Vaso Batidor Shaker 600ml Con Resorte Mezclador (rojo) | $14.999 | https://meli.la/2qTqC9t |
 | `botella` | Botella Acero Inoxidable MTL 1 Litro Térmica Doble Pared | $20.990 | https://meli.la/29c6HHD |
 | `botella` | Botella Térmica Southport By Gadnic 1 Litro Acero Inox, 3 tapas | $31.647 | https://meli.la/1LY8mYV |
